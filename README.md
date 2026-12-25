@@ -67,7 +67,7 @@ You can keep HA's WeatherFlow integration and map its sensors into LocalSky. For
 - A reachable LocalSky server **0.7.0 or newer**, using API **1.12.0 through 2.x**.
 - Forecast-window actions require server API **2.3.0 or newer**.
 
-Use matching server and integration releases when updating. Every release is tested on Python 3.13 and 3.14, so on current and on older supported Home Assistant versions.
+Use matching server and integration releases when updating. Every release is tested on Home Assistant 2024.11, the oldest supported version, and on current ones.
 
 ### Need the server too?
 
