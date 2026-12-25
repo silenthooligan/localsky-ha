@@ -13,16 +13,22 @@ The integration, the [server](https://github.com/silenthooligan/localsky) and th
 
 ## Install and connect
 
-1. In **HACS**, search for **LocalSky** and install it.
-2. Restart Home Assistant.
-3. Open **Settings → Devices & services** and add the discovered LocalSky instance. If it is not discovered, choose **Add integration → LocalSky**.
-4. Enter the server address and port, normally `8090`. If authentication is enabled, use an API token from **LocalSky → Settings → Account**.
+1. In Home Assistant, open **Settings → Marketplace** and search for **LocalSky**.
+2. Open it and select **Install**. Setup opens right away; a new installation needs no restart.
+3. Pick the discovered LocalSky, or enter the server address and port, normally `8090`. If authentication is enabled, use an API token from **LocalSky → Settings → Account**.
 
-[![Open LocalSky in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=silenthooligan&repository=localsky-ha&category=integration)
+[![Open LocalSky in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=silenthooligan&repository=localsky-ha&category=integration)
 
 [![Add the LocalSky integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=localsky)
 
 Discovery needs network reachability. Manual pairing works when multicast discovery cannot cross your network.
+
+### Coming from HACS
+
+Home Assistant 2026.11 replaced HACS with its own Marketplace. The integration is the same in both.
+
+- **Installed with HACS earlier:** nothing to do. Home Assistant 2026.11 moves it to the Marketplace at its first start. Your pairing, entities, and automations stay, and updates appear under **Settings → Updates**.
+- **Home Assistant 2024.11 to 2026.10:** use HACS. Search for **LocalSky**, download it, restart Home Assistant, and add it under **Settings → Devices & services**. The button above opens HACS on these versions.
 
 ## What appears in Home Assistant
 
@@ -76,7 +82,7 @@ Use matching server and integration releases when updating. Every release is tes
 | Home Assistant OS | [LocalSky app](https://github.com/silenthooligan/localsky-apps) |
 | Home Assistant Container, or a separate host | [Docker](https://localsky.io/docs/getting-started) |
 
-The app runs the server. The HACS integration adds its entities. You can use both together.
+The app runs the server. This integration adds its entities. You can use both together.
 
 ## Support
 

@@ -1,5 +1,5 @@
 name: Bug report
-description: Something is wrong with the LocalSky HACS integration
+description: Something is wrong with the LocalSky integration for Home Assistant
 labels: ["bug", "triage", "component: integration"]
 body:
   - type: markdown
@@ -20,7 +20,7 @@ body:
   - type: input
     id: integration_version
     attributes:
-      label: LocalSky HACS integration version
+      label: LocalSky integration version
       placeholder: "0.1.0"
     validations:
       required: true
