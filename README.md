@@ -9,7 +9,7 @@ Connect a running [LocalSky server](https://github.com/silenthooligan/localsky) 
 
 [![Latest release](https://img.shields.io/github/v/release/silenthooligan/localsky-ha?label=release)](https://github.com/silenthooligan/localsky-ha/releases/latest) [![Validate](https://github.com/silenthooligan/localsky-ha/actions/workflows/validate.yml/badge.svg)](https://github.com/silenthooligan/localsky-ha/actions/workflows/validate.yml)
 
-The integration, the [server](https://github.com/silenthooligan/localsky) and the [Home Assistant OS app](https://github.com/silenthooligan/localsky-apps) are released together under one version number. A missing or invalid reading stays unavailable in Home Assistant instead of showing a made-up value.
+The integration, the [server](https://github.com/silenthooligan/localsky) and the [Home Assistant OS app](https://github.com/silenthooligan/localsky-apps) are released together under one version number. A missing or invalid reading is unknown in Home Assistant instead of showing a made-up value.
 
 ## Install and connect
 
@@ -34,7 +34,7 @@ Discovery needs network reachability. Manual pairing works when multicast discov
 | Automations | Run or stop a zone, stop all, pause or resume, and set overrides |
 | Forecasts | Query a selected forecast model over a time window |
 
-Entities depend on the server's configuration and available data. Missing measurements stay unavailable. Adding supported sources or zones updates the server's entity manifest.
+Entities depend on the server's configuration and available data. Missing measurements are unknown, never 0. Adding supported sources or zones updates the server's entity manifest.
 
 [Entity and action guide →](https://localsky.io/docs/hacs)
 
