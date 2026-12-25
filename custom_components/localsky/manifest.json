@@ -6,7 +6,7 @@
  ],
  "config_flow": true,
  "dependencies": [],
- "documentation": "https://localsky.io/docs/hacs",
+ "documentation": "https://localsky.io/docs/home-assistant",
  "integration_type": "service",
  "iot_class": "local_push",
  "issue_tracker": "https://github.com/silenthooligan/localsky-ha/issues",
@@ -15,7 +15,7 @@
  ],
  "quality_scale": "silver",
  "requirements": [],
- "version": "1.2.4",
+ "version": "1.2.5",
  "zeroconf": [
   "_localsky._tcp.local."
  ]

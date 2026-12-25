@@ -1,7 +1,7 @@
 <p align="center"><img src="custom_components/localsky/brand/icon@2x.png" alt="" width="88" height="88"></p>
 <h1 align="center">LocalSky for Home Assistant</h1>
 <p align="center"><strong>Your LocalSky weather, zones, and watering controls in Home Assistant.</strong></p>
-<p align="center"><a href="https://localsky.io/docs/hacs">Setup guide</a> · <a href="https://localsky.io/docs/hacs#forecast-window-action">Forecast automations</a> · <a href="https://github.com/silenthooligan/localsky-ha/issues">Get help</a></p>
+<p align="center"><a href="https://localsky.io/docs/home-assistant">Setup guide</a> · <a href="https://localsky.io/docs/home-assistant#forecast-window-action">Forecast automations</a> · <a href="https://github.com/silenthooligan/localsky-ha/issues">Get help</a></p>
 
 Connect a running [LocalSky server](https://github.com/silenthooligan/localsky) to Home Assistant. This companion integration adds native weather and sensor entities, zone valves, and watering actions. Live updates arrive over LocalSky's event streams.
 
@@ -42,7 +42,7 @@ Home Assistant 2026.11 replaced HACS with its own Marketplace. The integration i
 
 Entities depend on the server's configuration and available data. Missing measurements are unknown, never 0. Adding supported sources or zones updates the server's entity manifest.
 
-[Entity and action guide →](https://localsky.io/docs/hacs)
+[Entity and action guide →](https://localsky.io/docs/home-assistant)
 
 ## Use a forecast in an automation
 
@@ -59,13 +59,13 @@ response_variable: forecast
 
 This selects three hourly timestamps, including both ends. Check `complete`, `age_s`, and the particular summary values you need before acting. A missing rain value does not mean no rain.
 
-[Forecast action details →](https://localsky.io/docs/hacs#forecast-window-action)
+[Forecast action details →](https://localsky.io/docs/home-assistant#forecast-window-action)
 
 ## Use HA weather sensors as LocalSky inputs
 
 This integration publishes **LocalSky → HA**. To send existing HA weather sensors **HA → LocalSky**, configure **HA passthrough** in LocalSky's Devices settings.
 
-You can keep HA's WeatherFlow integration and map its sensors into LocalSky. For its preceding-minute precipitation sensor, select **Rain last minute (accumulate today)**. [HA weather inputs →](https://localsky.io/docs/hacs#use-home-assistant-weather-sensors)
+You can keep HA's WeatherFlow integration and map its sensors into LocalSky. For its preceding-minute precipitation sensor, select **Rain last minute (accumulate today)**. [HA weather inputs →](https://localsky.io/docs/home-assistant#use-home-assistant-weather-sensors)
 
 ## Requirements
 
@@ -88,4 +88,4 @@ The app runs the server. This integration adds its entities. You can use both to
 
 Report pairing, entity, and HA action problems [in this repository](https://github.com/silenthooligan/localsky-ha/issues). Report watering decisions, sources, and controller problems [in the main LocalSky repository](https://github.com/silenthooligan/localsky/issues).
 
-[Documentation](https://localsky.io/docs/hacs) · [Latest release](https://github.com/silenthooligan/localsky-ha/releases/latest) · [Apache 2.0 license](LICENSE)
+[Documentation](https://localsky.io/docs/home-assistant) · [Latest release](https://github.com/silenthooligan/localsky-ha/releases/latest) · [Apache 2.0 license](LICENSE)
