@@ -270,3 +270,17 @@ async def test_api2_forecast_summary_nulls_become_unknown_and_zero_remains_real(
     await hass.async_block_till_done()
     for field in fields:
         assert float(_state(hass, entry, field).state) == 0.0
+
+
+@pytest.mark.asyncio
+async def test_a_reading_nobody_reports_is_unknown_and_zero_is_zero(
+    hass: HomeAssistant,
+) -> None:
+    """LocalSky 1.2.3 sends null for a reading without a source; it was 0,
+    which went into long-term statistics as a real 0 °F."""
+    data = {**DATA, "tempest": {"air_temp_f": None, "rain_in_today": 0.0}}
+    entry = await _setup(hass, data=data)
+    assert _state(hass, entry, "air_temp_f").state == "unknown"
+    assert float(_state(hass, entry, "rain_in_today").state) == 0.0
+    weather = hass.states.async_all("weather")
+    assert [w.attributes.get("temperature") for w in weather] == [None]

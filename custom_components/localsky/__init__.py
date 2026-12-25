@@ -23,7 +23,11 @@ from .const import (
 )
 from .coordinator import LocalSkyConfigEntry, LocalSkyCoordinator
 from .services import async_register_services, async_unregister_services
-from .util import async_sync_weather_device_name, format_base_url
+from .util import (
+    async_register_hub,
+    async_sync_weather_device_name,
+    format_base_url,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -71,6 +75,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: LocalSkyConfigEntry) -> 
     await coordinator.async_start()
 
     entry.runtime_data = coordinator
+    async_register_hub(hass, entry, coordinator)
 
     # Register integration-level services once, on the first entry setup.
     # has_service makes this idempotent across multiple entries.
