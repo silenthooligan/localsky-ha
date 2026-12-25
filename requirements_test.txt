@@ -1,2 +1,4 @@
 pytest-homeassistant-custom-component>=0.13.200
 aiohttp
+# 10.0.0 dropped recover_adapter, which the test kit above still patches.
+habluetooth<10
