@@ -84,6 +84,8 @@ class LocalSkyCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._manifest_gates: tuple[bool, ...] | None = None
         self.info: dict[str, Any] | None = None
         self.manifest: dict[str, Any] | None = None
+        # Registry id of the LocalSky device, set before the platforms start.
+        self.hub_device_id: str | None = None
         # SSE-mode coordinators don't poll; pure polling-mode falls back
         # to the configured interval. We pick the mode in async_setup().
         super().__init__(

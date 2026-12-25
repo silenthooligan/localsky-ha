@@ -4,6 +4,7 @@ from unittest.mock import AsyncMock, patch
 import pytest
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import device_registry as dr
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.localsky.const import DOMAIN
@@ -51,6 +52,44 @@ async def test_setup_populates_runtime_data_and_services(
         assert entry.runtime_data.info["api_version"] == api_version
         for svc in SERVICES:
             assert hass.services.has_service(DOMAIN, svc)
+
+
+@pytest.mark.asyncio
+async def test_devices_hang_under_the_hub_without_retiring_calls(
+    hass: HomeAssistant, caplog: pytest.LogCaptureFixture
+) -> None:
+    """Every sub-device is linked to the LocalSky device, whichever platform
+    started first, and nothing here is on Home Assistant's way out."""
+    entry = _entry()
+    entry.add_to_hass(hass)
+    p1, p2, p3, p4 = _patched_network()
+    with p1, p2, p3, p4:
+        assert await hass.config_entries.async_setup(entry.entry_id)
+        await hass.async_block_till_done()
+        coordinator = entry.runtime_data
+        # A source takes over, which renames the weather device.
+        coordinator.async_set_updated_data(
+            {"tempest": {"source_label": "Tempest"}, "irrigation": {}, "forecast": {}}
+        )
+        await hass.async_block_till_done()
+
+    registry = dr.async_get(hass)
+    devices = {
+        next(iter(device.identifiers))[1]: device
+        for device in dr.async_entries_for_config_entry(registry, entry.entry_id)
+    }
+    hub = devices.pop(entry.entry_id)
+    assert hub.via_device_id is None
+    assert hub.sw_version == INFO_OPEN["service_version"]
+    assert devices, "the weather device is there"
+    assert {device.via_device_id for device in devices.values()} == {hub.id}
+    assert devices[f"{entry.entry_id}_tempest"].name == "LocalSky Tempest"
+    retiring = [
+        record.getMessage()
+        for record in caplog.records
+        if "localsky" in record.getMessage() and "will stop working" in record.getMessage()
+    ]
+    assert retiring == []
 
 
 @pytest.mark.asyncio

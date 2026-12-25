@@ -4,6 +4,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import MAJOR_VERSION, MINOR_VERSION
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.device_registry import DeviceInfo
@@ -12,6 +13,13 @@ from .const import DOMAIN
 
 if TYPE_CHECKING:
     from .coordinator import LocalSkyCoordinator
+
+
+# How a sub-device names its hub. Home Assistant 2026.8 takes the registry id of
+# a device that is already registered; the older pair of identifiers is gone in
+# 2027.8. Once the oldest supported release (hacs.json) is 2026.8 or later, only
+# the id is left.
+_HUB_LINK_BY_ID = (MAJOR_VERSION, MINOR_VERSION) >= (2026, 8)
 
 
 def descriptor_is_irrigation_only(desc: dict[str, Any]) -> bool:
@@ -156,6 +164,58 @@ def _weather_device_label(coordinator: "LocalSkyCoordinator | None") -> tuple[st
     return _WEATHER_FALLBACK_NAME, _WEATHER_FALLBACK_MODEL
 
 
+def _entry_base_url(entry: ConfigEntry) -> str:
+    return format_base_url(
+        entry.data.get("host", ""),
+        entry.data.get("port", 8090),
+        entry.data.get("use_https", False),
+    )
+
+
+def _hub_fields(
+    entry: ConfigEntry, coordinator: "LocalSkyCoordinator | None"
+) -> dict[str, Any]:
+    info = getattr(coordinator, "info", None) or {}
+    return {
+        "identifiers": {(DOMAIN, entry.entry_id)},
+        "name": "LocalSky",
+        "manufacturer": "LocalSky",
+        "model": "LocalSky Service",
+        "sw_version": info.get("service_version", "unknown"),
+        "configuration_url": _entry_base_url(entry),
+    }
+
+
+@callback
+def async_register_hub(
+    hass: HomeAssistant, entry: ConfigEntry, coordinator: "LocalSkyCoordinator"
+) -> None:
+    """Register the LocalSky device itself, before the platforms are set up.
+
+    The platforms start in no fixed order and most entities live on a
+    sub-device, so the hub used to appear only when one of its own entities
+    did, and a sub-device could be linked to a device that was not there yet.
+    """
+    hub = dr.async_get(hass).async_get_or_create(
+        config_entry_id=entry.entry_id, **_hub_fields(entry, coordinator)
+    )
+    coordinator.hub_device_id = hub.id
+
+
+def _hub_link(
+    entry: ConfigEntry, coordinator: "LocalSkyCoordinator | None"
+) -> dict[str, Any]:
+    """The DeviceInfo field that puts a sub-device under the hub.
+
+    `async_register_hub` runs before any entity is made, so the hub is there
+    to link to in either form.
+    """
+    if not _HUB_LINK_BY_ID:
+        return {"via_device": (DOMAIN, entry.entry_id)}
+    hub_id = getattr(coordinator, "hub_device_id", None)
+    return {"via_device_id": hub_id} if hub_id else {}
+
+
 def device_info_for(
     entry: ConfigEntry,
     coordinator: "LocalSkyCoordinator | None",
@@ -164,18 +224,12 @@ def device_info_for(
     """DeviceInfo for an entity, grouped into a sub-device by `group`.
 
     `group=None` (or an unknown group) returns the top-level LocalSky hub.
-    A known group returns a sub-device linked to the hub via `via_device`,
-    so HA renders LocalSky -> {Weather, Irrigation, Forecast}. The weather
+    A known group returns a sub-device linked to the hub, so HA renders
+    LocalSky -> {Weather, Irrigation, Forecast}. The weather
     sub-device's name/model follow the source LocalSky reports rather than
     assuming a Tempest station.
     """
-    hub = (DOMAIN, entry.entry_id)
-    info = getattr(coordinator, "info", None)
-    base_url = format_base_url(
-        entry.data.get("host", ""),
-        entry.data.get("port", 8090),
-        entry.data.get("use_https", False),
-    )
+    base_url = _entry_base_url(entry)
     if group == "tempest":
         name, model = _weather_device_label(coordinator)
         return DeviceInfo(
@@ -183,25 +237,18 @@ def device_info_for(
             name=name,
             manufacturer="LocalSky",
             model=model,
-            via_device=hub,
+            **_hub_link(entry, coordinator),
             configuration_url=base_url,
         )
     if not group or group not in _GROUP_LABELS:
-        return DeviceInfo(
-            identifiers={hub},
-            name="LocalSky",
-            manufacturer="LocalSky",
-            model="LocalSky Service",
-            sw_version=(info or {}).get("service_version", "unknown"),
-            configuration_url=base_url,
-        )
+        return DeviceInfo(**_hub_fields(entry, coordinator))
     name, model = _GROUP_LABELS[group]
     return DeviceInfo(
         identifiers={(DOMAIN, f"{entry.entry_id}_{group}")},
         name=f"LocalSky {name}",
         manufacturer="LocalSky",
         model=model,
-        via_device=hub,
+        **_hub_link(entry, coordinator),
         configuration_url=base_url,
     )
 
@@ -230,8 +277,16 @@ def async_sync_weather_device_name(
         # the device back to the neutral placeholder on a transient gap.
         return
     registry = dr.async_get(hass)
-    device = registry.async_get_device(
-        identifiers={(DOMAIN, f"{entry.entry_id}_tempest")}
+    # Among this entry's own devices: a lookup by identifier alone is gone in
+    # Home Assistant 2027.8.
+    identifier = (DOMAIN, f"{entry.entry_id}_tempest")
+    device = next(
+        (
+            device
+            for device in dr.async_entries_for_config_entry(registry, entry.entry_id)
+            if identifier in device.identifiers
+        ),
+        None,
     )
     if device is None or device.name_by_user:
         return
