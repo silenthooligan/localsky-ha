@@ -7,14 +7,9 @@ Connect a running [LocalSky server](https://github.com/silenthooligan/localsky) 
 
 **LocalSky runs the irrigation engine. This integration connects it to Home Assistant.**
 
-Companion 1.0.2 follows the LocalSky 1.0.2 server's current sky conditions,
-including location-based day/night, observed clouds and explicitly unknown
-conditions. Missing or invalid readings remain unavailable. Malformed forecast
-rows do not discard the remaining forecast. Older servers keep their existing
-condition mapping; the supported API contract remains 1.12.0 through 2.x.
+[![Latest release](https://img.shields.io/github/v/release/silenthooligan/localsky-ha?label=release)](https://github.com/silenthooligan/localsky-ha/releases/latest) [![Validate](https://github.com/silenthooligan/localsky-ha/actions/workflows/validate.yml/badge.svg)](https://github.com/silenthooligan/localsky-ha/actions/workflows/validate.yml)
 
-Companion tests cover both Python 3.13 and 3.14, so current Home Assistant
-releases are tested alongside the older compatible runtime.
+The integration, the [server](https://github.com/silenthooligan/localsky) and the [Home Assistant OS app](https://github.com/silenthooligan/localsky-apps) are released together under one version number. A missing or invalid reading stays unavailable in Home Assistant instead of showing a made-up value.
 
 ## Install and connect
 
@@ -72,7 +67,7 @@ You can keep HA's WeatherFlow integration and map its sensors into LocalSky. For
 - A reachable LocalSky server **0.7.0 or newer**, using API **1.12.0 through 2.x**.
 - Forecast-window actions require server API **2.3.0 or newer**.
 
-The current companion release is **1.0.1**. Use matching server and companion releases when updating.
+Use matching server and integration releases when updating. Every release is tested on Python 3.13 and 3.14, so on current and on older supported Home Assistant versions.
 
 ### Need the server too?
 
