@@ -1,5 +1,4 @@
-<p align="center"><img src="custom_components/localsky/brand/icon@2x.png" alt="" width="88" height="88"></p>
-<h1 align="center">LocalSky for Home Assistant</h1>
+<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/silenthooligan/localsky/main/docs/assets/brand/wordmark-dark.svg"><img src="https://raw.githubusercontent.com/silenthooligan/localsky/main/docs/assets/brand/wordmark-light.svg" alt="LocalSky" width="380"></picture><br>for Home Assistant</h1>
 <p align="center"><strong>Your LocalSky weather, zones, and watering controls in Home Assistant.</strong></p>
 <p align="center"><a href="https://localsky.io/docs/home-assistant">Setup guide</a> · <a href="https://localsky.io/docs/home-assistant#forecast-window-action">Forecast automations</a> · <a href="https://github.com/silenthooligan/localsky-ha/issues">Get help</a></p>
 
