@@ -1,10 +1,17 @@
 {
  "domain": "localsky",
  "name": "LocalSky",
+ "categories": [
+  "garden_plants",
+  "weather_alerts.forecasts"
+ ],
  "codeowners": [
   "@silenthooligan"
  ],
  "config_flow": true,
+ "connectivity": [
+  "network"
+ ],
  "dependencies": [],
  "documentation": "https://localsky.io/docs/home-assistant",
  "integration_type": "service",
