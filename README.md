@@ -2,13 +2,13 @@
 <p align="center"><strong>Your LocalSky weather, zones, and watering controls in Home Assistant.</strong></p>
 <p align="center"><a href="https://localsky.io/docs/home-assistant">Setup guide</a> · <a href="https://localsky.io/docs/home-assistant#forecast-window-action">Forecast automations</a> · <a href="https://github.com/silenthooligan/localsky-ha/issues">Get help</a></p>
 
-Connect a running [LocalSky server](https://github.com/silenthooligan/localsky) to Home Assistant. This companion integration adds native weather and sensor entities, zone valves, and watering actions. Live updates arrive over LocalSky's event streams.
+Connect a running [LocalSky server](https://github.com/silenthooligan/localsky#readme) to Home Assistant. This companion integration adds native weather and sensor entities, zone valves, and watering actions. Live updates arrive over LocalSky's event streams.
 
 **LocalSky runs the irrigation engine. This integration connects it to Home Assistant.**
 
-[![Latest release](https://img.shields.io/github/v/release/silenthooligan/localsky-ha?label=release)](https://github.com/silenthooligan/localsky-ha/releases/latest) [![Validate](https://github.com/silenthooligan/localsky-ha/actions/workflows/validate.yml/badge.svg)](https://github.com/silenthooligan/localsky-ha/actions/workflows/validate.yml)
+[![Latest release](https://raw.githubusercontent.com/silenthooligan/localsky/main/docs/assets/badges/release.svg)](https://github.com/silenthooligan/localsky-ha/releases/latest) [![Validate](https://github.com/silenthooligan/localsky-ha/actions/workflows/validate.yml/badge.svg)](https://github.com/silenthooligan/localsky-ha/actions/workflows/validate.yml)
 
-The integration, the [server](https://github.com/silenthooligan/localsky) and the [Home Assistant OS app](https://github.com/silenthooligan/localsky-apps) are released together under one version number. A missing or invalid reading is unknown in Home Assistant instead of showing a made-up value.
+The integration, the [server](https://github.com/silenthooligan/localsky#readme) and the [Home Assistant OS app](https://github.com/silenthooligan/localsky-apps#readme) are released together under one version number. A missing or invalid reading is unknown in Home Assistant instead of showing a made-up value.
 
 ## Install and connect
 
@@ -78,7 +78,7 @@ Use matching server and integration releases when updating. Every release is tes
 
 | Your setup | Run LocalSky with |
 |---|---|
-| Home Assistant OS | [LocalSky app](https://github.com/silenthooligan/localsky-apps) |
+| Home Assistant OS | [LocalSky app](https://github.com/silenthooligan/localsky-apps#readme) |
 | Home Assistant Container, or a separate host | [Docker](https://localsky.io/docs/getting-started) |
 
 The app runs the server. This integration adds its entities. You can use both together.
